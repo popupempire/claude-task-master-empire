@@ -1,0 +1,56 @@
+{
+	"name": "@tm/api",
+	"description": "Task Master REST API - Webhook endpoints for iOS Shortcuts and third-party integrations",
+	"type": "module",
+	"private": true,
+	"main": "./dist/index.js",
+	"types": "./src/index.ts",
+	"files": ["dist", "README.md"],
+	"scripts": {
+		"dev": "tsx watch src/index.ts",
+		"build": "tsc && tsc-alias",
+		"start": "node dist/index.js",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check src",
+		"format": "biome format --write src",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"test:unit": "vitest run '**/*.spec.ts'",
+		"test:integration": "vitest run '**/*.test.ts'",
+		"test:ci": "vitest run --coverage --reporter=dot"
+	},
+	"dependencies": {
+		"@tm/core": "*",
+		"express": "^4.21.2",
+		"cors": "^2.8.5",
+		"helmet": "^8.0.0",
+		"express-rate-limit": "^7.5.0",
+		"dotenv": "^16.6.1",
+		"zod": "^4.1.11"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@types/node": "^22.10.5",
+		"@types/express": "^5.0.0",
+		"@types/cors": "^2.8.17",
+		"@vitest/coverage-v8": "^4.0.10",
+		"typescript": "^5.9.2",
+		"tsx": "^4.19.2",
+		"tsc-alias": "^1.8.10",
+		"vitest": "^4.0.10"
+	},
+	"engines": {
+		"node": ">=20.0.0"
+	},
+	"keywords": [
+		"task-master",
+		"api",
+		"webhook",
+		"ios-shortcuts",
+		"rest-api"
+	],
+	"author": "",
+	"license": "MIT",
+	"version": ""
+}

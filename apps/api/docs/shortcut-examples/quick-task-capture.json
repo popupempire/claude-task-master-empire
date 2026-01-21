@@ -1,0 +1,53 @@
+{
+  "name": "Task Master - Quick Capture",
+  "description": "Quickly capture tasks and send them to Task Master",
+  "icon": {
+    "glyph": "checklist",
+    "color": "blue"
+  },
+  "actions": [
+    {
+      "type": "AskForInput",
+      "parameters": {
+        "question": "What's on your mind?",
+        "inputType": "Text",
+        "defaultAnswer": ""
+      }
+    },
+    {
+      "type": "GetContentsOfURL",
+      "parameters": {
+        "url": "https://your-api-url.com/webhooks/tasks/create",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer YOUR_ACCESS_TOKEN_HERE",
+          "Content-Type": "application/json"
+        },
+        "requestBody": {
+          "type": "JSON",
+          "content": {
+            "text": "{{AskForInput}}"
+          }
+        }
+      }
+    },
+    {
+      "type": "ShowNotification",
+      "parameters": {
+        "title": "Task Added!",
+        "body": "{{GetContentsOfURL.task.title}}"
+      }
+    }
+  ],
+  "setup_instructions": [
+    "1. Replace YOUR_ACCESS_TOKEN_HERE with your actual Supabase access token",
+    "2. Replace your-api-url.com with your Task Master API server URL",
+    "3. Optional: Add to Siri with a custom phrase like 'Add Task'",
+    "4. Optional: Add to home screen for quick access"
+  ],
+  "usage": [
+    "Run from Shortcuts app",
+    "Ask Siri: 'Hey Siri, run Task Master Quick Capture'",
+    "Add custom Siri phrase for easier invocation"
+  ]
+}
